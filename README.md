@@ -124,3 +124,7 @@ Special thanks to Steven R. Livingstone and Frank A. Russo for creating and prov
 ---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
+=======
+# speech-emotion-recognition-with-librosa
+Speech Emotion Recognition using Librosa and machine learning to classify emotions from speech audio based on MFCC, Chroma, and Mel spectrogram features.
+
