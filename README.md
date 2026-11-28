@@ -1,4 +1,4 @@
-# 🎙️ Speech Emotion Recognition
+# 🎙️ Speech Emotion Recognition With Librosa
 
 ### Understanding Human Emotions Through Speech Using Machine Learning
 
