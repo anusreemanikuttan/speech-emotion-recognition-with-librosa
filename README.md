@@ -95,7 +95,7 @@ Users can upload speech audio and obtain an emotion prediction using the trained
 | Machine Learning | Scikit-learn |
 | Visualization | Matplotlib, Seaborn |
 | Application | Streamlit |
-| Development Environment | Jupyter Notebook |
+| Development Environment | JupyterLab |
 
 
 ## 🔮 Future Improvements
