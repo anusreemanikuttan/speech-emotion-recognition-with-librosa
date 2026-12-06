@@ -4,7 +4,7 @@
 
 A machine learning project that identifies emotions expressed in human speech using audio feature extraction and classification algorithms.
 
-Built with **Python, Librosa, and Scikit-learn**, this project explores speech emotion classification and includes an interactive Streamlit application for emotion prediction.
+Built with **Python, Librosa, and Scikit-learn**, this project explores speech emotion classification and includes an interactive Streamlit application with audio upload and live recording options.
 
 ---
 
@@ -16,6 +16,7 @@ Built with **Python, Librosa, and Scikit-learn**, this project explores speech e
 - 📈 Model evaluation using cross-validation and classification metrics.
 - 🏆 Achieved **79.87% accuracy using Multi-Layer Perceptron (MLP)**.
 - 💻 Interactive Streamlit application for emotion prediction.
+- 🎙️ Two audio input options: upload a WAV file or record audio live.
 
 ## 📂 Dataset
 
@@ -81,9 +82,19 @@ Model evaluation and optimization involved:
 
 ## 🖥️ Streamlit Application
 
-An interactive web application was developed using Streamlit.
+An interactive web application was developed using **Streamlit** to make speech emotion prediction easier to explore.
 
-Users can upload speech audio and obtain an emotion prediction using the trained machine learning model.
+The application provides two ways to input audio:
+
+### 📁 Upload Audio
+Upload an existing WAV audio recording and get an emotion prediction.
+
+### 🎙️ Record Live Audio
+Record speech directly through the application using a microphone and submit it for emotion prediction.
+
+The application processes the audio, extracts the required features, and uses the trained MLP model to predict one of the four selected emotions.
+
+*Note: The live recording feature is currently being tested and improved.*
 
 ## 🛠️ Technologies Used
 
@@ -97,13 +108,13 @@ Users can upload speech audio and obtain an emotion prediction using the trained
 | Application | Streamlit |
 | Development Environment | JupyterLab |
 
-
 ## 🔮 Future Improvements
 
 - Extend emotion classification to all eight RAVDESS emotion categories.
 - Explore deep learning approaches for speech emotion recognition.
 - Improve prediction performance through further feature engineering.
-- Develop real-time emotion recognition using microphone input.
+- Refine live audio recording and improve prediction consistency.
+- Explore real-time emotion recognition.
 
 ## 📚 Dataset Citation
 
@@ -124,4 +135,3 @@ Special thanks to Steven R. Livingstone and Frank A. Russo for creating and prov
 ---
 
 ⭐ _If you find this project interesting, consider giving the repository a star!_
-
