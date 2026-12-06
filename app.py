@@ -444,14 +444,31 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 
-uploaded_file = st.file_uploader(
-    "Choose your speech recording",
-    type=["wav"],
-    help="Upload a WAV audio file."
+# Choose audio input method
+input_method = st.radio(
+    "Choose how you want to provide audio",
+    ["📁 Upload Audio", "🎙️ Record Live Audio"],
+    horizontal=True
 )
 
+audio_file = None
 
-if uploaded_file is not None:
+if input_method == "📁 Upload Audio":
+
+    audio_file = st.file_uploader(
+        "Choose your speech recording",
+        type=["wav"],
+        help="Upload a WAV audio file."
+    )
+
+else:
+
+    audio_file = st.audio_input(
+        "Record your voice"
+    )
+
+
+if audio_file is not None:
 
     st.markdown("""
     <div class="section-title">🎵 Audio ready</div>
@@ -462,7 +479,7 @@ if uploaded_file is not None:
     """, unsafe_allow_html=True)
 
     st.audio(
-    uploaded_file.getvalue(),
+    audio_file.getvalue(),
     format="audio/wav"
 )
 
@@ -484,7 +501,7 @@ if uploaded_file is not None:
                     suffix=".wav"
                 ) as temp_file:
 
-                    temp_file.write(uploaded_file.getvalue())
+                    temp_file.write(audio_file.getvalue())
                     temp_path = temp_file.name
 
                 # Load audio
@@ -494,6 +511,15 @@ if uploaded_file is not None:
                     X = sound_file.read(dtype="float32")
                     sample_rate = sound_file.samplerate
 
+                # Resample audio to match the training sample rate
+                if sample_rate != 48000:
+                    X = librosa.resample(
+                        y=X,
+                        orig_sr=sample_rate,
+                        target_sr=48000
+                    )
+                    sample_rate = 48000
+                
                 # Convert stereo audio to mono
                 if X.ndim == 2:
                     X = np.mean(X, axis=1)
@@ -575,7 +601,7 @@ if uploaded_file is not None:
                         {emotion_icon} {emotion_name.title()}
                     </div>
                     <div class="prediction-caption">
-                        Predicted emotion for the uploaded audio
+                        Predicted emotional expression in the recording
                     </div>
                 </div>
                 """,
